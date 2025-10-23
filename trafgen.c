@@ -119,7 +119,6 @@ static const struct option long_options[] = {
 	{"rate",		required_argument,	NULL, 'b'},
 	{"cpus",		required_argument,	NULL, 'P'},
 	{"ring-size",		required_argument,	NULL, 'S'},
-	{"kernel-pull",		required_argument,	NULL, 'k'},
 	{"smoke-test",		required_argument,	NULL, 's'},
 	{"seed",		required_argument,	NULL, 'E'},
 	{"user",		required_argument,	NULL, 'u'},
@@ -416,7 +415,7 @@ static struct cpu_stats *setup_shared_var(unsigned int cpus)
 	char *zbuff, file[256];
 	struct cpu_stats *buff;
 
-	slprintf(file, sizeof(file), ".tmp_mmap.XXXXXX");
+	slprintf(file, sizeof(file), "/tmp/.tmp_mmap.XXXXXX");
 	fd = mkostemp_or_die(file, O_RDWR | O_CREAT | O_TRUNC);
 	zbuff = xzmalloc(len);
 	write_or_die(fd, zbuff, len);
@@ -1124,10 +1123,6 @@ int main(int argc, char **argv)
 			ctx.gid = strtoul(optarg, NULL, 0);
 			ctx.enforce = true;
 			break;
-		case 'k':
-			printf("Option -k/--kernel-pull is no longer used and "
-			       "will be removed in a future release!\n");
-			break;
 		case 'E':
 			seed = strtoul(optarg, NULL, 0);
 			reseed = false;
@@ -1238,7 +1233,6 @@ int main(int argc, char **argv)
 			case 'o':
 			case 'E':
 			case 'i':
-			case 'k':
 			case 'u':
 			case 'g':
 			case 't':
